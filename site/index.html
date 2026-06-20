@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="metronome">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/icon-192.svg">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    :root {
+      --accent: #ff6b35;
+    }
+  </style>
+  <title>metronome — FreeCuzFU</title>
+</head>
+<body>
+
+  <a href="https://freecuzfu.com" class="back-link">← FreeCuzFU</a>
+
+  <div class="app">
+
+    <div class="beat-row" id="beat-row"></div>
+
+    <div class="bpm-area">
+      <div class="bpm-number" id="bpm-display" title="Drag up/down to change BPM">120</div>
+      <div class="bpm-label">BPM</div>
+    </div>
+
+    <div class="adj-row">
+      <button class="btn-adj" id="btn-minus" aria-label="Decrease BPM">−</button>
+      <input type="range" id="bpm-slider" min="30" max="300" value="120" aria-label="BPM">
+      <button class="btn-adj" id="btn-plus" aria-label="Increase BPM">+</button>
+    </div>
+
+    <div class="time-sig-row">
+      <button class="btn-sm" id="ts-minus" aria-label="Fewer beats">−</button>
+      <span class="ts-display"><span id="ts-num">4</span><span class="ts-denom">/4</span></span>
+      <button class="btn-sm" id="ts-plus" aria-label="More beats">+</button>
+    </div>
+
+    <div class="action-row">
+      <button class="btn-tap" id="btn-tap">TAP</button>
+      <button class="btn-play" id="btn-play" aria-label="Play / Stop">▶</button>
+    </div>
+
+  </div>
+
+  <script src="/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
