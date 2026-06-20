@@ -1,4 +1,4 @@
-const CACHE = 'metronome-v3';
+const CACHE = 'metronome-v4';
 const ASSETS = ['/', '/style.css', '/app.js', '/manifest.json', '/icons/icon-192.svg', '/icons/icon-512.svg'];
 
 self.addEventListener('install', (e) => {
