@@ -39,6 +39,25 @@ html, body {
 }
 .back-link:hover { color: var(--text); }
 
+#install-btn {
+  position: fixed;
+  top: 1.2rem;
+  right: 1.5rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0;
+  z-index: 10;
+  transition: color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#install-btn:hover { color: var(--text); }
+
 /* ── Layout ────────────────────────────────────────── */
 
 .app {

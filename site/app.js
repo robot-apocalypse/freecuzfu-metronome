@@ -186,3 +186,35 @@ document.addEventListener('keydown', e => {
 
 // Boot
 renderBeatDots();
+
+// PWA install
+(function () {
+  if (window.matchMedia('(display-mode: standalone)').matches) return;
+
+  const btn = document.getElementById('install-btn');
+  let prompt;
+
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  if (isIOS) {
+    btn.textContent = '⊕ Install';
+    btn.hidden = false;
+    btn.addEventListener('click', () => alert('Tap the Share icon ⎋, then "Add to Home Screen".'));
+    return;
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    prompt = e;
+    btn.hidden = false;
+  });
+
+  window.addEventListener('appinstalled', () => { btn.hidden = true; prompt = null; });
+
+  btn.addEventListener('click', async () => {
+    if (!prompt) return;
+    prompt.prompt();
+    const { outcome } = await prompt.userChoice;
+    if (outcome === 'accepted') btn.hidden = true;
+    prompt = null;
+  });
+}());
